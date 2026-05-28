@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastGo - Prototipo Interactivos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="screen-login" class="screen active">
+        <div class="card">
+            <h2>FastGo</h2>
+            <p>Ingresa tus datos para continuar</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder=" " required>
+                <label for="username">Usuario</label>
+                <span class="message"></span>
+            </div>
+            <button id="btn-login" class="btn">Iniciar Sesión</button>
+        </div>
+    </div>
+
+    <div id="screen-products" class="screen">
+        <div class="header">
+            <h3>Restaurantes Destacados</h3>
+        </div>
+        <div class="product-list">
+            <div class="product-item">
+                <img src="https://imgs.search.brave.com/aqB6pN6yWqteGC2431uHQs0uXC_esPrfaLnmGi7lvAc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZW5lcy5lbHBhaXMu/Y29tL3Jlc2l6ZXIv/djIvT0pSMlBIVUVH/QkJOUEdYUFlHSUhV/NDJVQ0kuanBnP2F1/dGg9NmUwYzI3ZDUw/YTBhOTViYzNmMjE4/MTE1YTU2MzlmZDdk/YjcyN2M1MmQ3ZTJh/ODliYTI2OWVhMzVh/YTJlMTlkNSZ3aWR0/aD00MTQmaGVpZ2h0/PTMxMSZmb2NhbD0x/MDQ1LDY3MA" alt="Burger House" class="product-img">
+                <div class="product-info">
+                    <h4>Burger House</h4>
+                    <p>30-40 min • S/ 15.00</p>
+                </div>
+                <button class="btn-like">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+            </div>
+        </div>
+        <button id="btn-order" class="btn floating-btn">Confirmar Pedido</button>
+    </div>
+
+    <div id="screen-confirm" class="screen">
+        <div class="card success-card">
+            <div class="success-icon">✓</div>
+            <h2>¡Pedido Confirmado!</h2>
+            <p>Tu comida de <strong>Burger House</strong> ya está en preparación.</p>
+            <button id="btn-restart" class="btn secondary">Volver al inicio</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

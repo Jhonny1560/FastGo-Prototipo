@@ -1,0 +1,211 @@
+/* Configuración General y Accesibilidad */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Transición entre Pantallas (Slide + Fade) con curva ease-in-out */
+.screen {
+    position: absolute;
+    width: 100%;
+    max-width: 400px;
+    height: 90vh;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.screen.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Tarjetas y Contenedores */
+.card {
+    margin: auto 0;
+    text-align: center;
+}
+
+h2 { color: #f1c40f; margin-bottom: 10px; } /* Amarillo Mostaza */
+p { color: #666; margin-bottom: 30px; }
+h3 { color: #333; margin-bottom: 20px; }
+
+/* Campos de Texto y sus Estados (Focus, Error, Correcto) */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+    transition: border-color 0.2s ease-in-out;
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    transition: 0.2s ease-in-out;
+    pointer-events: none;
+}
+
+/* Efecto Floating Label al hacer Focus */
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: 0;
+    font-size: 12px;
+    background: white;
+    padding: 0 5px;
+    color: #f1c40f; /* Amarillo Mostaza */
+}
+
+/* Estado INTERACTIVIDAD: Focus en Input */
+.input-group input:focus {
+    border-color: #f1c40f; /* Amarillo Mostaza */
+    box-shadow: 0 0 8px rgba(241, 196, 15, 0.2);
+}
+
+/* Estados de Validation Dinámicos */
+.input-group.success input { border-color: #2bc48a; } /* Verde Éxito */
+.input-group.error input { border-color: #eb3b5a; } /* Rojo Error */
+.input-group .message {
+    position: absolute;
+    bottom: -18px;
+    left: 10px;
+    font-size: 11px;
+    display: none;
+}
+.input-group.error .message { color: #eb3b5a; display: block; }
+
+/* Botones Principales (Color Negro / Texto Amarillo para contraste moderno) */
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: #111111;
+    border: none;
+    border-radius: 10px;
+    color: #f1c40f; /* Amarillo Mostaza */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+/* Estado INTERACTIVIDAD: Hover */
+.btn:hover { background: #222222; }
+
+/* Estado INTERACTIVIDAD: Click / Active (Reducción física) */
+.btn:active { transform: scale(0.97); }
+
+.btn.secondary {
+    background: #ecf0f1;
+    color: #34495e;
+    margin-top: 20px;
+}
+.btn.secondary:hover { background: #bdc3c7; }
+
+/* Control de la Imagen del Producto */
+.product-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Estilos de la Lista de Productos */
+.product-list {
+    flex-grow: 1;
+}
+
+.product-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #fff;
+}
+
+.product-info { 
+    flex-grow: 1; 
+    margin-left: 15px; 
+}
+.product-info h4 { color: #333; margin-bottom: 5px; }
+.product-info p { color: #777; margin-bottom: 0; font-size: 14px; }
+
+/* Microinteracción: Botón de "Like" */
+.btn-like {
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    padding: 5px;
+}
+
+.btn-like svg {
+    width: 28px;
+    height: 28px;
+    fill: #ddd;
+    transition: fill 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animación de escala activa al presionar Like (Rojo sutil) */
+.btn-like.liked svg {
+    fill: #eb3b5a;
+    transform: scale(1.25);
+    animation: pop 0.3s ease-in-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1.25); }
+}
+
+.floating-btn {
+    margin-top: auto;
+    background: #f1c40f; /* Botón de acción final amarillo */
+    color: #111111;
+}
+.floating-btn:hover { background: #d4ac0d; }
+
+/* Pantalla de Confirmación */
+.success-card .success-icon {
+    width: 70px;
+    height: 70px;
+    background: #2bc48a;
+    color: white;
+    font-size: 35px;
+    line-height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
